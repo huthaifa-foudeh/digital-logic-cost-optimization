@@ -1,6 +1,8 @@
-# Digital Logic Circuit — Cost-Driven Gate Selection
+# Cookie Vending Machine Controller — Cost-Driven Gate Selection
 
-A three-input combinational logic circuit, minimised with K-maps and then implemented using the **cheapest available IC combination** rather than the most obvious one. Five realisation strategies were costed against real local IC prices; the selected design costs 1.85 JD against 3.50 JD for the worst case — a 47% saving on component cost for identical logic.
+A combinational logic controller for a coin-operated vending machine, minimised with K-maps and then implemented using the **cheapest available IC combination** rather than the most obvious one.
+
+Five realisation strategies were costed against real local IC prices. The selected design costs **1.85 JD against 3.50 JD for the worst case** — a 47% saving on component cost for logic that behaves identically.
 
 Course: ME 320 — Fundamentals of Electronics and Digital Logic, JUST.
 
@@ -8,22 +10,44 @@ Course: ME 320 — Fundamentals of Electronics and Digital Logic, JUST.
 
 ## The problem
 
-Three inputs (A, B, C) drive three outputs (G1, G2, R):
+A vending machine sells cookies at 0.75 JD each and accepts three coin denominations: 0.25, 0.50 and 1.00 JD. Three switches represent which coins have been inserted.
 
-| A | B | C | G1 | G2 | R |
-|---|---|---|----|----|---|
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 0 | 0 | 0 |
-| 0 | 1 | 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 1 | 0 | 0 |
-| 1 | 0 | 0 | 1 | 0 | 1 |
-| 1 | 0 | 1 | 1 | 0 | 1 |
-| 1 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 1 | 1 |
+The machine must drive three indicators:
+
+- Two **green** LEDs showing how many cookies the customer can buy (maximum two)
+- One **red** LED signalling that change is owed
+
+If the inserted total does not reach 0.75 JD, nothing lights: no cookie, no change.
+
+### Variables
+
+| Signal | Meaning |
+|---|---|
+| A | 1.00 JD inserted |
+| B | 0.50 JD inserted |
+| C | 0.25 JD inserted |
+| G1 | First green LED — one cookie |
+| G2 | Second green LED — two cookies |
+| R | Red LED — change owed |
+
+### Truth table
+
+| A | B | C | Total (JD) | G1 | G2 | R |
+|---|---|---|---|----|----|---|
+| 0 | 0 | 0 | 0.00 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0.25 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 0.50 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0.75 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 1.00 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1.25 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1.50 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1.75 | 1 | 1 | 1 |
+
+Note the two exact-payment rows: 0.75 JD buys one cookie with nothing owed back, and 1.50 JD buys two — the only inputs where a cookie is dispensed and the red LED stays off.
 
 ## Minimisation
 
-K-map reduction gives:
+K-map reduction of each output gives:
 
 ```
 G1 = A + (B · C)
@@ -33,7 +57,7 @@ R  = A · (C + B̄)
 
 ## Cost-driven realisation
 
-The same Boolean expressions can be built from different gate families. Each family costs a different amount per IC package, and each realisation needs a different mix of packages — so the cheapest circuit is not necessarily the one with the fewest gates.
+The same Boolean expressions can be built from different gate families, and each family costs a different amount per IC package. Because a package holds several gates, the cheapest circuit is not necessarily the one using the fewest gates — it is the one needing the cheapest *mix of packages*.
 
 All five options were costed against local IC prices:
 
@@ -47,13 +71,15 @@ All five options were costed against local IC prices:
 
 IC unit prices: NOT 0.75 · AND 0.60 · NAND 0.50 · OR 1.00 · NOR 1.00 JD
 
-**Selected: AND & NAND at 1.85 JD.** Note that three of the five options need the same package count — package count alone would not have distinguished them. Only costing each family individually surfaces the cheapest build.
+**Selected: AND & NAND at 1.85 JD.**
+
+The useful result here is that **three of the five options need the same package count**. Counting packages alone would not have separated them — 1.85, 2.35 and 2.75 JD all sit at three packages. Only costing each gate family individually surfaces the cheapest build, and the gap between the best and worst option is nearly double.
 
 ICs used: Quad AND 7408 · Quad NAND 7400 · Hex NOT 7404
 
 ## Hardware implementation
 
-The optimised circuit was built on breadboard and tested against the truth table: each input combination set on the switches, each output verified on its LED.
+The optimised circuit was built on breadboard and tested against the truth table: each coin combination set on the input switches, each output verified on its LED.
 
 https://github.com/hudhayfah2003/digital-logic-cost-optimization/raw/main/media/circuit-demo.mp4
 
@@ -61,14 +87,14 @@ Measured behaviour matched the theoretical design across all eight input states.
 
 ## Files
 
-- `report/ME320-digital-final-report.pdf` — full report: truth table, K-maps, realisation cases, cost analysis, circuit diagram
+- `report/ME320-digital-final-report.pdf` — full report: problem statement, quasi-logic derivation, truth table, K-maps, realisation cases, cost analysis, circuit diagram
 - `media/circuit-demo.mp4` — the circuit under test
 
 ## Team and contribution
 
 This was a three-person course project (ME 320, Fall 2023/2024).
 
-My contribution: problem formulation, logic minimisation, the IC cost-comparison analysis across the five realisation strategies, and the physical breadboard implementation and testing.
+My contribution: logic derivation and K-map minimisation, the IC cost-comparison analysis across the five realisation strategies, and the physical breadboard implementation and testing.
 
 ---
 
