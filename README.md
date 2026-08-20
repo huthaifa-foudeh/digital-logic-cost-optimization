@@ -90,11 +90,6 @@ Measured behaviour matched the theoretical design across all eight input states.
 - `report/ME320-digital-final-report.pdf` — full report: problem statement, quasi-logic derivation, truth table, K-maps, realisation cases, cost analysis, circuit diagram
 - `media/circuit-demo.mp4` — the circuit under test
 
-## Team and contribution
-
-This was a three-person course project (ME 320, Fall 2023/2024).
-
-My contribution: logic derivation and K-map minimisation, the IC cost-comparison analysis across the five realisation strategies, and the physical breadboard implementation and testing.
 
 ---
 
