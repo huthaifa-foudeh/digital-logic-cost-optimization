@@ -81,7 +81,7 @@ ICs used: Quad AND 7408 · Quad NAND 7400 · Hex NOT 7404
 
 The optimised circuit was built on breadboard and tested against the truth table: each coin combination set on the input switches, each output verified on its LED.
 
-https://github.com/hudhayfah2003/digital-logic-cost-optimization/raw/main/media/circuit-demo.mp4
+https://github.com/huthaifa-foudeh/digital-logic-cost-optimization/raw/main/media/circuit-demo.mp4
 
 Measured behaviour matched the theoretical design across all eight input states.
 
